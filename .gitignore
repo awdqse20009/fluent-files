@@ -1,0 +1,23 @@
+# Build results
+bin/
+obj/
+dist/
+_uitest/
+artifacts/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+
+# Logs and local files
+*.log
+*.lnk
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

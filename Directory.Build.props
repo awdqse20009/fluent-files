@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <NeutralLanguage>ru-RU</NeutralLanguage>
+    <Version>0.1.0</Version>
+    <Company>FluentFiles</Company>
+    <Product>Fluent Files</Product>
+  </PropertyGroup>
+</Project>

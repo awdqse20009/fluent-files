@@ -1,0 +1,50 @@
+<UserControl
+    x:Class="FluentFiles.App.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:FluentFiles.App.ViewModels">
+    <UserControl.Resources>
+        <DataTemplate x:Key="TabHeaderTemplate" x:DataType="vm:TabViewModel">
+            <StackPanel
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="8">
+                <FontIcon FontSize="14" Glyph="{x:Bind IconGlyph, Mode=OneWay}" />
+                <TextBlock
+                    MaxWidth="180"
+                    VerticalAlignment="Center"
+                    Text="{x:Bind Title, Mode=OneWay}"
+                    TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid x:Name="Root" Background="Transparent">
+        <TabView
+            x:Name="Tabs"
+            AddTabButtonClick="OnAddTabButtonClick"
+            Background="Transparent"
+            CanReorderTabs="True"
+            CanTearOutTabs="True"
+            CloseButtonOverlayMode="OnPointerOver"
+            ExternalTornOutTabsDropped="OnExternalTornOutTabsDropped"
+            ExternalTornOutTabsDropping="OnExternalTornOutTabsDropping"
+            IsAddTabButtonVisible="True"
+            SelectionChanged="OnTabSelectionChanged"
+            TabCloseRequested="OnTabCloseRequested"
+            TabTearOutRequested="OnTabTearOutRequested"
+            TabTearOutWindowRequested="OnTabTearOutWindowRequested"
+            TabWidthMode="SizeToContent"
+            VerticalAlignment="Stretch">
+            <TabView.TabStripFooter>
+                <Grid
+                    x:Name="DragRegion"
+                    Height="40"
+                    MinWidth="188"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Background="Transparent" />
+            </TabView.TabStripFooter>
+        </TabView>
+    </Grid>
+</UserControl>

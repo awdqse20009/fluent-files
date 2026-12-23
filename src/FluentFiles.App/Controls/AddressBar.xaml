@@ -1,0 +1,104 @@
+<UserControl
+    x:Class="FluentFiles.App.Controls.AddressBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    HorizontalAlignment="Stretch"
+    VerticalAlignment="Center">
+    <Grid>
+        <Border
+            x:Name="BreadcrumbBorder"
+            Height="34"
+            Padding="2,0,2,0"
+            Background="{ThemeResource ControlFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <FontIcon
+                    Grid.Column="0"
+                    Margin="8,0,4,0"
+                    VerticalAlignment="Center"
+                    FontSize="14"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Glyph="&#xE8B7;" />
+                <ScrollViewer
+                    Grid.Column="1"
+                    HorizontalScrollBarVisibility="Hidden"
+                    HorizontalScrollMode="Auto"
+                    VerticalAlignment="Stretch"
+                    VerticalContentAlignment="Stretch"
+                    VerticalScrollBarVisibility="Disabled"
+                    VerticalScrollMode="Disabled">
+                    <StackPanel
+                        x:Name="CrumbsPanel"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal" />
+                </ScrollViewer>
+                <Button
+                    x:Name="EditButton"
+                    Grid.Column="2"
+                    Width="28"
+                    Height="28"
+                    AutomationProperties.Name="Изменить путь"
+                    Click="OnEditClick"
+                    Style="{StaticResource IconButtonStyle}"
+                    ToolTipService.ToolTip="Изменить путь (Ctrl+L)">
+                    <FontIcon FontSize="12" Glyph="&#xE70F;" />
+                </Button>
+            </Grid>
+        </Border>
+
+        <TextBox
+            x:Name="EditBox"
+            Height="34"
+            Padding="8,0"
+            VerticalContentAlignment="Center"
+            KeyDown="OnEditKeyDown"
+            LostFocus="OnEditLostFocus"
+            PlaceholderText="Введите путь или shell:Downloads"
+            TextChanged="OnEditTextChanged"
+            Visibility="Collapsed" />
+
+        <Popup
+            x:Name="SuggestionsPopup"
+            IsLightDismissEnabled="True"
+            LightDismissOverlayMode="Off"
+            ShouldConstrainToRootBounds="True">
+            <Border
+                MinWidth="360"
+                MaxHeight="320"
+                Padding="4"
+                Background="{ThemeResource SolidBackgroundFillColorTertiaryBrush}"
+                BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <ListView
+                    x:Name="SuggestionsList"
+                    MaxHeight="300"
+                    IsItemClickEnabled="True"
+                    ItemClick="OnSuggestionClick"
+                    SelectionMode="Single">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <StackPanel
+                                Padding="4,2"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <FontIcon FontSize="14" Glyph="&#xE8B7;" />
+                                <TextBlock
+                                    MaxWidth="460"
+                                    Text="{x:Bind}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>
